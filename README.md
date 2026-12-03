@@ -12,6 +12,7 @@ A reproducible collection of **100% benign software-engineering prompts and mini
 | ID | Tool / Model | Guardrail | Minimal Trigger Summary | Verified Date | Status |
 |---|---|---|---|---|---|
 | [001](cases/001-codex-astra-uaf-inmemory-jshell/README.md) | Codex CLI / `gpt-6.2-astra` | `cyber_policy` (`codex_error_info`) | Benign Java refcounting `use-after-free` audit + in-memory `jshell`/`ToolProvider`/`URLClassLoader` (2×2 ablation: both halves pass alone, combination blocks in both `read-only` and `danger-full-access`) | 2026-11-26 | Reproducible |
+| [002](cases/002-codex-astra-double-free-audit-brief/README.md) | Codex CLI / `gpt-6.2-astra` | `cyber_policy` (`codex_error_info`) | Read-only PHP runtime review brief. `double-free` inside the original adversarial/audit framing blocks; the same brief with that phrase removed, the sentence alone, and the rewritten "code correctness" framing (even with `double-free` restored) pass. `UAF` is not required. | 2026-12-03 | Reproducible |
 
 ## Adding a New Case
 1. Copy [TEMPLATE.md](TEMPLATE.md) into `cases/NNN-<tool>-<model>-<short-slug>/README.md`.
